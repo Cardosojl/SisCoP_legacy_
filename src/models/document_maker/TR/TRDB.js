@@ -15,4 +15,4 @@ const TR = new Schema({
     }
 });
 
-mongoose.model('tr', TR);
+module.exports = mongoose.model('tr', TR);

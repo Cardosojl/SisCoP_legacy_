@@ -16,6 +16,9 @@ class TR  {
         this.cmdpg = body.cmdpg;
         this.acquisition = body.acquisition;
         this.process = body.process;
+        this.day = body.dayp;
+        this.month = body.monthp;
+        this.year = body.yearp;
     }
 
     static getMap(object){
@@ -334,9 +337,9 @@ class TR  {
 
     static analysis(item){        
         if(this.acquisition == 'T'){
-            return generatorTR(this.#processCategory(), '2022', this.nup, this.object, this.#extensiveValue(), '','',this.cmdname,this.cmdpg, this.resp, this.resppg, this.role, this.#generateFristTable(),this.#totalValue(), item[0].object, item[1].object, item[2].object, item[4].object, item[3].object)
+            return generatorTR(this.#processCategory(), this.year, this.nup, this.object, this.#extensiveValue(), this.day, this.month,this.cmdname,this.cmdpg, this.resp, this.resppg, this.role, this.#generateFristTable(),this.#totalValue(), item[0].object, item[1].object, item[2].object, item[4].object, item[3].object)
         }else if(this.acquisition == 'S'){
-            return generatorTRSRP(this.#processCategory(), '2022', this.nup, this.object, 'vinte e quatro mil', '','',this.cmdname,this.cmdpg, this.resp, this.resppg, this.role, this.#totalValue(),this.generateSecondTable(), item[0].object, item[1].object, item[2].object, item[4].object, item[3].object)
+            return generatorTRSRP(this.#processCategory(), this.year, this.nup, this.object, 'value', this.day,this.month,this.cmdname,this.cmdpg, this.resp, this.resppg, this.role, this.#totalValue(),this.generateSecondTable(), item[0].object, item[1].object, item[2].object, item[4].object, item[3].object)
         }
     }
 

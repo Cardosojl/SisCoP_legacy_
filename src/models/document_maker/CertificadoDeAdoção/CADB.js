@@ -15,7 +15,7 @@ const CA =  new Schema({
     }
 });
 
-mongoose.model('certificadodeadocao', CA);
+module.exports = mongoose.model('certificadodeadocao', CA);
 
 
 

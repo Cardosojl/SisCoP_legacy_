@@ -76,7 +76,7 @@ SisCoP is a legacy web application developed using JavaScript, MongoDB with Repl
   SISCOP_SECRET=[insert the value to your session secret]
   HOST=[your host to create a server]  Ex: 127.0.0.1
   PORT=[the port to run the application]  Ex: 9999
-  DB_LINK=[your mongodb link]  Ex:mongodb+srv://[user]:[password]@[cluster]/siscop?retryWrites=true&w=majority
+  DB_LINK=[your mongodb link]  Ex:mongodb://127.0.0.1:27017/siscop or mongodb+srv://[user]:[password]@[cluster]/siscop?retryWrites=true&w=majority
   ```
 
   ### Initiate Database

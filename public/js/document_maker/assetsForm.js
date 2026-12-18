@@ -93,10 +93,10 @@ function createMoreM(){
 inputFile.addEventListener('change', () => {
     let text = inputFile.value.split("\\");    
     spanName.textContent = text[2];    
-    //tr.setAttribute('class','button');    
+    tr.setAttribute('class','button');    
     ac.setAttribute('class','button');    
     dfd.setAttribute('class','button');    
-    //ca.setAttribute('class','button');    
+    ca.setAttribute('class','button');    
     dr.setAttribute('class','button');
 
 });

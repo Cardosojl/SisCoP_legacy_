@@ -27,7 +27,7 @@ router.get('/:year/editprocess/:id', isAuth, resolver( async(req, res) => {
     }
 }));
 
-router.post('/:year/edit/:id', isAuth, resolver( async(req, res) =>{   
+router.post('/:year/edit/:id', isAuth, resolver( async(req, res) =>{
     const process = new Processes(req.body, res.locals, req.params);
     const update = await process.updateOne();
     if(update.errors.length > 0){
@@ -39,7 +39,7 @@ router.post('/:year/edit/:id', isAuth, resolver( async(req, res) =>{
     }
 }));
 
-router.post('/:year/delete/:id', isAuth, resolver( async(req, res) => { 
+router.post('/:year/delete/:id', isAuth, resolver( async(req, res) => {
     const process = new Processes(req.body, res.locals, req.params);    
     const states = new ProcessStates(req.body, res.locals, req.params);
     const files = new Files(req.body, res.locals, req.params);
@@ -69,28 +69,28 @@ router.get('/:year/:id', isAuth, resolver( async(req, res) => {
     } 
 }));
 
-router.post('/:year/:id/edit/:fileid', isAuth, resolver( async(req, res) => { 
+router.post('/:year/:id/edit/:fileid', isAuth, resolver( async(req, res) => {
     const file = new Files(req.body, res.locals, req.params);
     await file.updateOne();    
     res.redirect(`/meusprocessos/${req.params.year}/${req.params.id}`);    
 }));
 
-router.post('/:year/:id/delete/:fileid', isAuth, resolver( async(req, res) => {    
+router.post('/:year/:id/delete/:fileid', isAuth, resolver( async(req, res) => {  
     const file = new Files(req.body, res.locals, req.params);
     await file.deleteOne();
     res.redirect(`/meusprocessos/${req.params.year}/${req.params.id}`);    
 }));
 
-router.get('/:year/:id/:fileid', isAuth, resolver( async(req, res) =>{
+router.get('/:year/:id', isAuth, resolver( async(req, res) =>{
     const file = new Files(req.body, res.locals, req.params);
-    const doc = await file.findOneByParam({_id: req.params.fileid});    
+    const doc = await file.findOneByParam({_id: req.params.id});    
     
     res.set('Content-Type', setHeader(doc.extension));
     res.set('Content-Disposition', `filename="${doc.filename}${doc.extension}"`);
     res.end(Buffer.from(doc.file));       
 }));
 
-router.post('/:year/:id/upload/:local', isAuth, resolver( async (req,res, next) =>{   
+router.post('/:year/:id/upload/:local', isAuth, resolver( async (req,res, next) =>{
     const uploads = await uploadAsync(req, res);
     const files = new Files(req.body, res.locals, req.params);
 
@@ -103,6 +103,7 @@ router.post('/:year/:id/upload/:local', isAuth, resolver( async (req,res, next) 
 router.get('/:year/:id/anotation', isAuth, resolver( async (req,res) => {
     const userId = (res.locals.user._id ).toString();
     const process = new Processes(req.body, res.locals, req.params);
+    
     const processObj = await process.findOne();
     const processUserId = processObj.user ? (processObj.user).toString() : null;
     const processReceiverId = processObj.receiver ? (processObj.receiver).toString() : null;
